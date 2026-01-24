@@ -88,18 +88,21 @@ export default function DashboardLayout({
           })}
         </nav>
 
-        <div className="flex items-center gap-3 pt-4 border-t border-slate-200 mt-auto">
-          <div className="w-9 h-9 bg-[#2E665F] text-white flex items-center justify-center rounded-md font-semibold">
+        <Link
+          href="/dashboard/profile"
+          className="flex items-center gap-3 pt-4 border-t border-slate-200 mt-auto cursor-pointer hover:bg-slate-50 transition-colors rounded-lg p-2"
+        >
+          <div className="w-9 h-9 bg-[#2E665F] text-white flex items-center justify-center rounded-md font-semibold shrink-0">
             J
           </div>
           <div className="flex flex-col">
             <span className="text-xs text-slate-500">Welcome 👋</span>
             <span className="font-semibold text-sm text-slate-700">John</span>
           </div>
-          <div className="ml-auto cursor-pointer text-slate-400 hover:text-slate-600">
-            <ChevronLeft size={16} />
+          <div className="ml-auto text-slate-400">
+            <ChevronLeft size={16} className="rotate-180" />
           </div>
-        </div>
+        </Link>
       </aside>
 
       <main className="flex-1 ml-[250px] p-8">
