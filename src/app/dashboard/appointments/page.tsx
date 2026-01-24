@@ -108,7 +108,7 @@ export default function AppointmentsPage() {
       </div>
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-4 gap-4 mb-20">
+      <div className="grid grid-cols-4 gap-4 mb-6">
         <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
           <div className="text-xs text-slate-400 font-medium mb-2">
             Total Appointments
@@ -153,7 +153,7 @@ export default function AppointmentsPage() {
 
       {/* Table Section */}
       <div className="bg-white rounded-xl p-6 mt-6">
-        <div className="grid grid-cols-[0.8fr_2fr_1.2fr_1fr_1fr_1fr_1fr_1fr_1fr] gap-4 px-6 py-4 bg-[#F5F5F5] rounded-xl text-sm font-semibold text-slate-700">
+        <div className="grid grid-cols-[1.2fr_1.6fr_1.2fr_1fr_1fr_1fr_1fr_1fr_1fr] gap-4 px-6 py-4 bg-[#F5F5F5] rounded-xl text-sm font-semibold text-slate-700">
           <div>Appointment ID</div>
           <div>Doctor</div>
           <div>Date</div>
@@ -169,7 +169,7 @@ export default function AppointmentsPage() {
           {appointments.map((apt) => (
             <div
               key={apt.id}
-              className="grid grid-cols-[0.8fr_2fr_1.2fr_1fr_1fr_1fr_1fr_1fr_1fr] gap-4 px-6 py-5 items-center text-sm text-slate-600"
+              className="grid grid-cols-[1.2fr_1.6fr_1.2fr_1fr_1fr_1fr_1fr_1fr_1fr] gap-4 px-6 py-5 items-center text-sm text-slate-600"
             >
               <div className="text-slate-900">{apt.id}</div>
               <div className="font-medium text-slate-900">{apt.doctor}</div>
@@ -181,7 +181,7 @@ export default function AppointmentsPage() {
               <div className="text-slate-600">{apt.status}</div>
               <div className="flex justify-center gap-3">
                 <Link
-                  href={`#`}
+                  href={`/dashboard/appointments/${apt.id}`}
                   className="px-6 py-2 bg-gradient-to-r from-[#2E665F] to-[#397B73] text-white rounded-lg text-xs font-medium hover:opacity-90 transition-opacity shadow-sm cursor-pointer w-24 flex items-center justify-center"
                 >
                   View
