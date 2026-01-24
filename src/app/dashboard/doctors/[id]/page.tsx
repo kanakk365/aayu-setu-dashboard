@@ -1,9 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronLeft, Search, Calendar, ChevronDown } from "lucide-react";
+import {
+  ChevronLeft,
+  Search,
+  Calendar,
+  ChevronDown,
+  Check,
+} from "lucide-react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import {
   BarChart,
   Bar,
@@ -16,8 +22,21 @@ import {
 
 export default function DoctorDetailsPage() {
   const params = useParams();
+  const router = useRouter();
   const doctorId = params.id as string;
   const [activeTab, setActiveTab] = useState("Basic Details");
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+
+  const handleConfirmDelete = () => {
+    setShowDeleteModal(false);
+    setShowSuccessModal(true);
+    // Mimic API delay then redirect
+    setTimeout(() => {
+      setShowSuccessModal(false);
+      router.push("/dashboard/doctors");
+    }, 2000);
+  };
 
   // Mock data
   const doctorData = {
@@ -136,7 +155,10 @@ export default function DoctorDetailsPage() {
             <button className="px-6 py-2 border border-slate-300 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer">
               Edit
             </button>
-            <button className="px-6 py-2 bg-[#3D8176] text-white rounded-lg text-sm font-medium hover:bg-[#2E665F] transition-colors shadow-sm cursor-pointer">
+            <button
+              onClick={() => setShowDeleteModal(true)}
+              className="px-6 py-2 bg-[#3D8176] text-white rounded-lg text-sm font-medium hover:bg-[#2E665F] transition-colors shadow-sm cursor-pointer"
+            >
               Delete Doctor
             </button>
           </div>
@@ -490,6 +512,44 @@ export default function DoctorDetailsPage() {
           </div>
         )}
       </div>
+      {/* Delete Confirmation Modal */}
+      {showDeleteModal && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center backdrop-blur-sm transition-all duration-300">
+          <div className="bg-white rounded-2xl p-10 shadow-2xl w-[500px] flex flex-col items-center animate-in fade-in zoom-in duration-200 scale-100">
+            <h3 className="text-xl font-medium text-slate-800 mb-8 text-center">
+              Are you sure you want to Delete Doctor?
+            </h3>
+            <div className="flex gap-6 w-full justify-center">
+              <button
+                onClick={() => setShowDeleteModal(false)}
+                className="px-8 py-2.5 rounded-xl border border-[#3D8176] text-[#3D8176] font-medium hover:bg-emerald-50 transition-colors w-32"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleConfirmDelete}
+                className="px-8 py-2.5 rounded-xl bg-[#3D8176] text-white font-medium hover:bg-[#2E665F] transition-colors w-32"
+              >
+                Yes
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Success Modal */}
+      {showSuccessModal && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center backdrop-blur-sm transition-all duration-300">
+          <div className="bg-white rounded-2xl p-10 shadow-2xl w-[400px] flex flex-col items-center animate-in fade-in zoom-in duration-200">
+            <div className="w-20 h-20 bg-[#3D8176] rounded-full flex items-center justify-center mb-6 shadow-lg shadow-emerald-100">
+              <Check size={40} strokeWidth={4} className="text-white" />
+            </div>
+            <h3 className="text-xl font-medium text-slate-800">
+              Doctor Deleted!!
+            </h3>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
