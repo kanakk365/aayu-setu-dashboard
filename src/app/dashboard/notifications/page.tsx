@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Plus, ChevronLeft, ChevronRight } from "lucide-react";
+import Link from "next/link";
 
 export default function NotificationsPage() {
   const notifications = [
@@ -90,9 +91,12 @@ export default function NotificationsPage() {
             Create and manage push notifications
           </p>
         </div>
-        <button className="flex items-center gap-2 px-6 py-2 bg-[#3D8176] text-white rounded-lg text-sm font-medium hover:bg-[#2E665F] transition-colors shadow-sm cursor-pointer">
+        <Link
+          href="/dashboard/notifications/create"
+          className="flex items-center gap-2 px-6 py-2 bg-[#3D8176] text-white rounded-lg text-sm font-medium hover:bg-[#2E665F] transition-colors shadow-sm cursor-pointer"
+        >
           <Plus size={18} /> Create New
-        </button>
+        </Link>
       </div>
 
       {/* Summary Cards */}
