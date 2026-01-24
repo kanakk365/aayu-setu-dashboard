@@ -28,6 +28,7 @@ const sidebarItems = [
   { name: "Notifications", icon: Bell, href: "/dashboard/notifications" },
   { name: "Revenue", icon: Wallet, href: "/dashboard/revenue" },
   { name: "AI Management", icon: Bot, href: "/dashboard/ai-management" },
+  { name: "Roles", icon: Users, href: "/dashboard/roles" },
 ];
 
 export default function DashboardLayout({
