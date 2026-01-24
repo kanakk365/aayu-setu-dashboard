@@ -319,7 +319,7 @@ export default function DoctorDetailsPage() {
                   <input
                     type="text"
                     placeholder="Search"
-                    className="pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm w-[200px]"
+                    className="pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm text-slate-900 placeholder-slate-500 w-[200px]"
                   />
                 </div>
                 <button className="flex items-center gap-2 px-4 py-2 border border-slate-200 rounded-lg text-sm text-slate-600 bg-white">
@@ -469,7 +469,7 @@ export default function DoctorDetailsPage() {
                 <input
                   type="text"
                   placeholder="Search"
-                  className="pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm w-[300px]"
+                  className="pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm text-slate-900 placeholder-slate-500 w-[300px]"
                 />
               </div>
               <button className="flex items-center gap-2 px-4 py-2 border border-slate-200 rounded-lg text-sm text-slate-600 bg-white">

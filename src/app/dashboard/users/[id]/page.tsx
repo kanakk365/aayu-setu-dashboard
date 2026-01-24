@@ -25,8 +25,8 @@ export default function UserDetailsPage() {
     setShowSuccessModal(true);
     // Mimic API delay then redirect
     setTimeout(() => {
-        setShowSuccessModal(false);
-        router.push('/dashboard/users');
+      setShowSuccessModal(false);
+      router.push("/dashboard/users");
     }, 2000);
   };
 
@@ -85,7 +85,7 @@ export default function UserDetailsPage() {
             <button className="px-6 py-2 border border-slate-300 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer">
               Edit
             </button>
-            <button 
+            <button
               onClick={() => setShowDeleteModal(true)}
               className="px-6 py-2 bg-[#3D8176] text-white rounded-lg text-sm font-medium hover:bg-[#2E665F] transition-colors shadow-sm cursor-pointer"
             >
@@ -336,7 +336,7 @@ export default function UserDetailsPage() {
                   <input
                     type="text"
                     placeholder="Search"
-                    className="pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm w-[200px]"
+                    className="pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm text-slate-900 placeholder-slate-500 w-[200px]"
                   />
                 </div>
                 <button className="flex items-center gap-2 px-4 py-2 border border-slate-200 rounded-lg text-sm text-slate-600 bg-white">
@@ -414,7 +414,7 @@ export default function UserDetailsPage() {
                   <input
                     type="text"
                     placeholder="Search"
-                    className="pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm w-[200px]"
+                    className="pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm text-slate-900 placeholder-slate-500 w-[200px]"
                   />
                 </div>
                 <button className="flex items-center gap-2 px-4 py-2 border border-slate-200 rounded-lg text-sm text-slate-600 bg-white">

@@ -75,7 +75,7 @@ export default function DashboardLayout({
               <Link
                 key={item.name}
                 href={item.href}
-                className={`flex items-center gap-3 px-4 py-3 rounded-lg font-medium transition-all duration-200 cursor-pointer ${
+                className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 cursor-pointer ${
                   isActive
                     ? "bg-gradient-to-r from-[#2E665F] to-[#397B73] text-white shadow-md shadow-[#2E665F]/20"
                     : "text-slate-500 hover:bg-slate-100 hover:text-slate-700"

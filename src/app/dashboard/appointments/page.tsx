@@ -138,7 +138,7 @@ export default function AppointmentsPage() {
           <input
             type="text"
             placeholder="Search"
-            className="pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm outline-none w-[200px]"
+            className="pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm text-slate-900 placeholder-slate-500 outline-none w-[200px]"
           />
         </div>
 

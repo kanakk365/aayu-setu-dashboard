@@ -89,7 +89,7 @@ export default function UsersPage() {
             <input
               type="text"
               placeholder="Search"
-              className="pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-[#2E665F] w-[200px]"
+              className="pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm text-slate-900 placeholder-slate-500 outline-none focus:border-[#2E665F] w-[200px]"
             />
           </div>
 
