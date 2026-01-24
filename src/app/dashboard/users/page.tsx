@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import {
   Search,
   ChevronDown,
@@ -130,9 +131,11 @@ export default function UsersPage() {
               <div>{user.joinedOn}</div>
               <div>{user.phone}</div>
               <div className="flex justify-center">
-                <button className="bg-[#3D8176] hover:bg-[#2E665F] text-white px-8 py-2 rounded-lg text-xs font-medium transition-colors shadow-sm">
-                  View
-                </button>
+                <Link href={`/dashboard/users/${user.id}`}>
+                  <button className="bg-gradient-to-r from-[#2E665F] to-[#397B73] text-white px-8 py-2 rounded-lg text-xs font-medium transition-all shadow-sm cursor-pointer hover:shadow-md">
+                    View
+                  </button>
+                </Link>
               </div>
             </div>
           ))}
