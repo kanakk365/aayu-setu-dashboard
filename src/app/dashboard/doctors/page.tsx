@@ -18,7 +18,6 @@ export default function DoctorsPage() {
     { name: "Pending requests", count: 19 },
     { name: "Accepted Requests", count: 12 },
     { name: "Rejected Requests", count: 13 },
-    { name: "Admin created Doctors", count: 13 },
   ];
 
   const pendingDoctors = [
@@ -139,6 +138,65 @@ export default function DoctorsPage() {
     },
   ];
 
+  const rejectedDoctors = [
+    {
+      id: 1,
+      name: "Dr. Priya Mehta",
+      specialization: "Cardiology",
+      experience: "10 Years",
+      status: "Rejected",
+    },
+    {
+      id: 2,
+      name: "Dr. Rajesh Singh",
+      specialization: "Orthopedics",
+      experience: "12 Years",
+      status: "Rejected",
+    },
+    {
+      id: 3,
+      name: "Dr. Anjali Desai",
+      specialization: "Dermatology",
+      experience: "11 Years",
+      status: "Rejected",
+    },
+    {
+      id: 4,
+      name: "Dr. Vikram Malhotra",
+      specialization: "Pediatrics",
+      experience: "17 Years",
+      status: "Rejected",
+    },
+    {
+      id: 5,
+      name: "Dr Nisha Sen",
+      specialization: "Orthopedics",
+      experience: "10 Years",
+      status: "Rejected",
+    },
+    {
+      id: 6,
+      name: "Dr. Sahil Singh",
+      specialization: "Pediatrics",
+      experience: "11 Years",
+      status: "Rejected",
+    },
+    {
+      id: 7,
+      name: "Dr. Mina Khan",
+      specialization: "Orthopedics",
+      experience: "10 Years",
+      status: "Rejected",
+    },
+    {
+      id: 8,
+      name: "Dr. Harsh Gupta",
+      specialization: "Pediatrics",
+      experience: "14Years",
+      status: "Rejected",
+    },
+  ];
+
   return (
     <div>
       {/* Header */}
@@ -249,9 +307,36 @@ export default function DoctorsPage() {
                   {doctor.status}
                 </div>
                 <div className="flex justify-center gap-3">
-                  <button className="px-6 py-2 bg-[#3D8176] text-white rounded-lg text-xs font-medium hover:bg-[#2E665F] transition-colors shadow-sm cursor-pointer w-24">
+                  <Link
+                    href={`/dashboard/doctors/${doctor.id}`}
+                    className="px-6 py-2 bg-gradient-to-r from-[#2E665F] to-[#397B73] text-white rounded-lg text-xs font-medium hover:opacity-90 transition-opacity shadow-sm cursor-pointer w-24 flex items-center justify-center"
+                  >
                     View
-                  </button>
+                  </Link>
+                </div>
+              </div>
+            ))}
+
+          {/* Rejected Requests Content */}
+          {activeTab === "Rejected Requests" &&
+            rejectedDoctors.map((doctor) => (
+              <div
+                key={doctor.id}
+                className="grid grid-cols-[2fr_1.5fr_1.5fr_1fr_1.5fr] gap-4 px-6 py-5 items-center text-sm text-slate-600"
+              >
+                <div className="font-medium text-slate-900">{doctor.name}</div>
+                <div>{doctor.specialization}</div>
+                <div>{doctor.experience}</div>
+                <div className="text-[#D12B2B] font-medium">
+                  {doctor.status}
+                </div>
+                <div className="flex justify-center gap-3">
+                  <Link
+                    href={`/dashboard/doctors/${doctor.id}`}
+                    className="px-6 py-2 bg-gradient-to-r from-[#2E665F] to-[#397B73] text-white rounded-lg text-xs font-medium hover:opacity-90 transition-opacity shadow-sm cursor-pointer w-24 flex items-center justify-center"
+                  >
+                    View
+                  </Link>
                 </div>
               </div>
             ))}
