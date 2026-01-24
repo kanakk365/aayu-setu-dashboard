@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Search, Plus, Pencil, Trash2, Check } from "lucide-react";
+import Link from "next/link";
 
 export default function RolesPage() {
   const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -63,9 +64,12 @@ export default function RolesPage() {
       </div>
 
       <div className="flex justify-end gap-4 mb-6">
-        <button className="flex items-center gap-2 px-6 py-2 bg-[#3D8176] text-white rounded-lg text-sm font-medium hover:bg-[#2E665F] transition-colors shadow-sm cursor-pointer">
+        <Link
+          href="/dashboard/roles/create"
+          className="flex items-center gap-2 px-6 py-2 bg-[#3D8176] text-white rounded-lg text-sm font-medium hover:bg-[#2E665F] transition-colors shadow-sm cursor-pointer"
+        >
           <Plus size={18} /> Create New Role
-        </button>
+        </Link>
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
           <input
