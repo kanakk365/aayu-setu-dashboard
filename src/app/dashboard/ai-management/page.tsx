@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Search, Calendar, ChevronDown, Upload } from "lucide-react";
+import { Upload, Search, Calendar, ChevronDown, RefreshCw } from "lucide-react";
 
 export default function AIManagementPage() {
   const [activeTab, setActiveTab] = useState("Data Feeding");
@@ -35,6 +35,60 @@ export default function AIManagementPage() {
     },
   ];
 
+  const reports = [
+    {
+      id: "AI001",
+      user: "Rahul Sharma",
+      type: "Health Risk Assessment",
+      date: "2026-01-19 10:30 AM",
+      version: "v2.3",
+      status: "Completed",
+    },
+    {
+      id: "AI002",
+      user: "Priya Patel",
+      type: "Health Risk Assessment",
+      date: "2026-01-19 10:30 AM",
+      version: "v2.3",
+      status: "Completed",
+    },
+    {
+      id: "AI003",
+      user: "Amit Kumar",
+      type: "Health Risk Assessment",
+      date: "2026-01-19 10:30 AM",
+      version: "v2.4",
+      status: "Processing",
+    },
+  ];
+
+  const logs = [
+    {
+      id: "L001",
+      action: "Report Generated",
+      user: "U001",
+      timestamp: "2026-01-19 10:30 AM",
+      time: "2.3s",
+      status: "Success",
+    },
+    {
+      id: "L002",
+      action: "Data Processing",
+      user: "U002",
+      timestamp: "2026-01-19 09:15 AM",
+      time: "1.8s",
+      status: "Success",
+    },
+    {
+      id: "L003",
+      action: "Report Generation",
+      user: "U003",
+      timestamp: "2026-01-19 08:45 AM",
+      time: "0.5s",
+      status: "Failed",
+    },
+  ];
+
   return (
     <div>
       <div className="flex justify-between items-start mb-8">
@@ -48,33 +102,62 @@ export default function AIManagementPage() {
         </div>
       </div>
 
-      {/* Summary Cards */}
-      <div className="grid grid-cols-4 gap-4 mb-8">
-        <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
-          <div className="text-xs text-slate-400 font-medium mb-2">
-            Total Reports
+      {activeTab === "Logs & Monitoring" ? (
+        <div className="grid grid-cols-3 gap-4 mb-8">
+          <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
+            <div className="text-xs text-slate-400 font-medium mb-2">
+              Success
+            </div>
+            <div className="text-2xl font-semibold text-[#2E665F]">3</div>
           </div>
-          <div className="text-2xl font-semibold text-[#2E665F]">3</div>
-        </div>
-        <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
-          <div className="text-xs text-slate-400 font-medium mb-2">
-            Active Datasets
+          <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
+            <div className="text-xs text-slate-400 font-medium mb-2">
+              Failed
+            </div>
+            <div className="text-2xl font-semibold text-[#2E665F]">3</div>
           </div>
-          <div className="text-2xl font-semibold text-[#2E665F]">3</div>
-        </div>
-        <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
-          <div className="text-xs text-slate-400 font-medium mb-2">
-            Model Version
+          <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
+            <div className="text-xs text-slate-400 font-medium mb-2">
+              Avg Processing Time
+            </div>
+            <div className="text-2xl font-semibold text-[#2E665F]">2.1s</div>
           </div>
-          <div className="text-2xl font-semibold text-[#2E665F]">v2.4</div>
         </div>
-        <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
-          <div className="text-xs text-slate-400 font-medium mb-2">
-            Success Rate
+      ) : (
+        /* Summary Cards - Same for Data Feeding and AI Reports based on design, 
+           or user only wanted Logs to have different cards. 
+           Wait, images show AI Management title with same cards for "AI Reports" tab as "Data Feeding" tab? 
+           Image 1 (AI Report) shows the same 4 summary cards: Total Reports(3), Active Datasets(3), Model Version(v2.4), Success Rate(98.5%).
+           Image 2 (Logs) shows 3 different cards.
+           So Conditionally render summary cards.
+        */
+        <div className="grid grid-cols-4 gap-4 mb-8">
+          <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
+            <div className="text-xs text-slate-400 font-medium mb-2">
+              Total Reports
+            </div>
+            <div className="text-2xl font-semibold text-[#2E665F]">3</div>
           </div>
-          <div className="text-2xl font-semibold text-[#2E665F]">98.5%</div>
+          <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
+            <div className="text-xs text-slate-400 font-medium mb-2">
+              Active Datasets
+            </div>
+            <div className="text-2xl font-semibold text-[#2E665F]">3</div>
+          </div>
+          <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
+            <div className="text-xs text-slate-400 font-medium mb-2">
+              Model Version
+            </div>
+            <div className="text-2xl font-semibold text-[#2E665F]">v2.4</div>
+          </div>
+          <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
+            <div className="text-xs text-slate-400 font-medium mb-2">
+              Success Rate
+            </div>
+            <div className="text-2xl font-semibold text-[#2E665F]">98.5%</div>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Tabs */}
       <div className="border-b border-slate-200 mb-8">
@@ -165,7 +248,7 @@ export default function AIManagementPage() {
               <button className="px-10 py-2.5 rounded-lg border border-[#3D8176] text-[#3D8176] font-medium hover:bg-emerald-50 transition-colors w-40">
                 Cancel
               </button>
-              <button className="px-10 py-2.5 rounded-lg bg-[#3D8176] text-white font-medium hover:bg-[#2E665F] transition-colors shadow-sm cursor-pointer whitespace-nowrap px-8">
+              <button className="px-10 py-2.5 rounded-lg bg-[#3D8176] text-white font-medium hover:bg-[#2E665F] transition-colors shadow-sm cursor-pointer whitespace-nowrap">
                 Upload Dataset
               </button>
             </div>
@@ -210,6 +293,118 @@ export default function AIManagementPage() {
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {activeTab === "AI Reports" && (
+        <div className="flex flex-col gap-4">
+          <div className="flex justify-between items-center">
+            <h3 className="text-base font-semibold text-slate-900">
+              Generated AI Reports
+            </h3>
+            <div className="flex gap-2">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+                <input
+                  type="text"
+                  placeholder="Search"
+                  className="pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm text-slate-900 placeholder-slate-500 outline-none w-[200px]"
+                />
+              </div>
+              <button className="flex items-center gap-2 px-4 py-2 border border-slate-200 rounded-lg text-sm text-slate-600 bg-white">
+                <Calendar size={14} /> Date
+              </button>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden mt-2">
+            <div className="grid grid-cols-[1fr_2fr_2fr_2fr_1fr_1fr_1fr] gap-4 px-6 py-4 bg-[#F5F5F5] text-sm font-semibold text-slate-700">
+              <div>Report ID</div>
+              <div>User</div>
+              <div>Report Type</div>
+              <div>Generated Date & time</div>
+              <div>Model Version</div>
+              <div>Status</div>
+              <div className="text-center">Action</div>
+            </div>
+            <div className="divide-y divide-slate-100">
+              {reports.map((report) => (
+                <div
+                  key={report.id}
+                  className="grid grid-cols-[1fr_2fr_2fr_2fr_1fr_1fr_1fr] gap-4 px-6 py-5 text-sm items-center"
+                >
+                  <div className="text-slate-600">{report.id}</div>
+                  <div className="text-slate-600 font-medium">
+                    {report.user}
+                  </div>
+                  <div className="text-slate-600">{report.type}</div>
+                  <div className="text-slate-600">{report.date}</div>
+                  <div className="text-slate-600">{report.version}</div>
+                  <div
+                    className={`font-medium ${report.status === "Completed" ? "text-emerald-500" : "text-red-500"}`}
+                  >
+                    {report.status}
+                  </div>
+                  <div className="flex justify-center">
+                    <button className="flex items-center gap-1.5 px-3 py-1.5 bg-[#3D8176] text-white rounded text-xs font-medium hover:bg-[#2E665F] transition-colors shadow-sm cursor-pointer w-24 justify-center">
+                      <RefreshCw size={12} /> Re-run
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {activeTab === "Logs & Monitoring" && (
+        <div className="flex flex-col gap-4">
+          <div className="flex justify-between items-center">
+            <h3 className="text-base font-semibold text-slate-900">
+              All Activity Logs
+            </h3>
+            <div className="flex gap-2">
+              <button className="flex items-center gap-2 px-4 py-2 border border-slate-200 rounded-lg text-sm text-slate-600 bg-white">
+                <Calendar size={14} /> Date
+              </button>
+              <button className="flex items-center gap-2 px-4 py-2 border border-slate-200 rounded-lg text-sm text-slate-600 bg-white">
+                Log ID <ChevronDown size={14} />
+              </button>
+              <button className="flex items-center gap-2 px-4 py-2 border border-slate-200 rounded-lg text-sm text-slate-600 bg-white">
+                Status <ChevronDown size={14} />
+              </button>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden mt-2">
+            <div className="grid grid-cols-[1fr_2fr_1fr_2fr_1fr_1fr] gap-4 px-6 py-4 bg-[#F5F5F5] text-sm font-semibold text-slate-700">
+              <div>Log ID</div>
+              <div>Action</div>
+              <div>User/System</div>
+              <div>Timestamp</div>
+              <div className="text-center">Processing Time</div>
+              <div className="text-center">Status</div>
+            </div>
+            <div className="divide-y divide-slate-100">
+              {logs.map((log) => (
+                <div
+                  key={log.id}
+                  className="grid grid-cols-[1fr_2fr_1fr_2fr_1fr_1fr] gap-4 px-6 py-5 text-sm items-center"
+                >
+                  <div className="text-slate-600">{log.id}</div>
+                  <div className="text-slate-600 font-medium">{log.action}</div>
+                  <div className="text-slate-600">{log.user}</div>
+                  <div className="text-slate-600">{log.timestamp}</div>
+                  <div className="text-slate-600 text-center">{log.time}</div>
+                  <div
+                    className={`font-medium text-center ${log.status === "Success" ? "text-emerald-500" : "text-red-500"}`}
+                  >
+                    {log.status}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
