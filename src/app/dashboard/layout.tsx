@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 import {
   LayoutGrid,
   Users,
@@ -41,30 +42,17 @@ export default function DashboardLayout({
   return (
     <div className={`flex min-h-screen bg-slate-50 ${poppins.className}`}>
       <aside className="w-[250px] bg-white p-6 flex flex-col border-r border-slate-200 fixed h-screen left-0 top-0 overflow-y-auto z-10">
-        <div className="flex flex-col items-center mb-10">
-          {/* Placeholder for Logo - In a real app, use <Image /> */}
-          <div className="text-amber-600 mb-2">
-            <svg
-              width="40"
-              height="40"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path
-                d="M19 14c1.49-1.28 3.6-2.33 3.6-4.7 0-3-3.13-5-7.03-5-2.06 0-3.8 1.1-5.57 2.1-1.77-1-3.5-2.1-5.57-2.1C8.13 4.3 5 6.4 5 9.3c0 2.37 2.1 3.42 3.6 4.7"
-                color="#2E665F"
-              />
-              <path d="M12 21s-6.5-4-10-9" stroke="#d97706" />
-              <path d="M12 21s6.5-4 10-9" stroke="#d97706" />
-            </svg>
-          </div>
-          <span className="font-semibold text-[#2E665F] text-lg">
-            AYUS SETU
-          </span>
+        <div className="flex flex-col items-center mb-8">
+          <Link href="/dashboard" className="flex flex-col items-center gap-2">
+            <Image
+              src="/logo.svg"
+              alt="AYUS SETU Logo"
+              width={80}
+              height={84}
+              priority
+              className="object-contain"
+            />
+          </Link>
         </div>
 
         <nav className="flex flex-col gap-2 flex-1">
